@@ -1,0 +1,30 @@
+{
+  "name": "movie-recommend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MovieLens Spark ALS 电影推荐系统",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "api": "node server.js",
+    "dev": "node scripts/start.js --dev",
+    "build": "npm --prefix frontend run build",
+    "tunnel": "bash scripts/tunnel.sh",
+    "algorithm:deploy": "bash scripts/deploy-algorithm.sh",
+    "algorithm:eval": "node scripts/evaluate-als.js",
+    "posters:cache": "node --use-env-proxy scripts/cache-posters.js",
+    "verify:live": "node scripts/verify-live.js",
+    "db:setup": "node scripts/migrate.js && node scripts/seed.js",
+    "movies:enrich": "node --use-env-proxy scripts/fetch-tmdb.js",
+    "test:spark": "mvn -f algorithm/pom.xml package dependency:build-classpath -Dmdep.outputFile=target/stream-classpath.txt && node --test test/spark-stream.integration.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "dotenv": "^17.0.0",
+    "express": "^5.0.0",
+    "mysql2": "^3.0.0"
+  }
+}

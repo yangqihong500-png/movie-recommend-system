@@ -1,0 +1,309 @@
+{
+  "generatedAt": "2026-12-19T15:42:24.773Z",
+  "dataset": {
+    "name": "MovieLens ml-latest-small",
+    "users": 610,
+    "movies": 9724,
+    "ratings": 100836,
+    "trainRatings": 80613,
+    "testRatings": 20223,
+    "eligibleMovies": 1943,
+    "split": "80/20 (seed=42)"
+  },
+  "highlights": {
+    "sparkRmse": 0.8761,
+    "evalRmse": 0.8761,
+    "ndcgGainPct": 11150,
+    "rawNicheRatio": 0.9976,
+    "optNicheRatio": 0,
+    "hardClipAtFiveRatio": 0.5997,
+    "foldInAvgMs": 0.85,
+    "sparkRetrainMs": 60170,
+    "speedupRatio": 70788,
+    "foldInOverlap": 0.95,
+    "localTrainMs": 334
+  },
+  "hyperparamGrid": [
+    {
+      "rank": 5,
+      "regParam": 0.05,
+      "rmse": 0.9298,
+      "trainMs": 126,
+      "selected": false
+    },
+    {
+      "rank": 5,
+      "regParam": 0.1,
+      "rmse": 0.8835,
+      "trainMs": 144,
+      "selected": false
+    },
+    {
+      "rank": 5,
+      "regParam": 0.2,
+      "rmse": 0.8761,
+      "trainMs": 101,
+      "selected": false
+    },
+    {
+      "rank": 5,
+      "regParam": 0.5,
+      "rmse": 1.0012,
+      "trainMs": 81,
+      "selected": false
+    },
+    {
+      "rank": 10,
+      "regParam": 0.05,
+      "rmse": 0.9344,
+      "trainMs": 312,
+      "selected": false
+    },
+    {
+      "rank": 10,
+      "regParam": 0.1,
+      "rmse": 0.8808,
+      "trainMs": 356,
+      "selected": false
+    },
+    {
+      "rank": 10,
+      "regParam": 0.2,
+      "rmse": 0.8761,
+      "trainMs": 334,
+      "selected": true
+    },
+    {
+      "rank": 10,
+      "regParam": 0.5,
+      "rmse": 1.0011,
+      "trainMs": 326,
+      "selected": false
+    },
+    {
+      "rank": 20,
+      "regParam": 0.05,
+      "rmse": 0.9236,
+      "trainMs": 977,
+      "selected": false
+    },
+    {
+      "rank": 20,
+      "regParam": 0.1,
+      "rmse": 0.871,
+      "trainMs": 861,
+      "selected": false
+    },
+    {
+      "rank": 20,
+      "regParam": 0.2,
+      "rmse": 0.8729,
+      "trainMs": 847,
+      "selected": false
+    },
+    {
+      "rank": 20,
+      "regParam": 0.5,
+      "rmse": 1.0011,
+      "trainMs": 860,
+      "selected": false
+    }
+  ],
+  "ablation": [
+    {
+      "model": "Popular Baseline",
+      "label": "热门高分基线",
+      "rmse": 0.9499,
+      "precisionAt10": 0.1221,
+      "recallAt10": 0.0994,
+      "ndcgAt10": 0.1641,
+      "coverage": 0.0262,
+      "nicheRatio": 0,
+      "evalUsers": 594,
+      "avgLatencyMs": 0.5
+    },
+    {
+      "model": "Raw ALS",
+      "label": "原始 ALS（未过滤冷门+硬截断）",
+      "rmse": 0.8761,
+      "precisionAt10": 0.0003,
+      "recallAt10": 0.0001,
+      "ndcgAt10": 0.0002,
+      "coverage": 0.016,
+      "nicheRatio": 0.9976,
+      "evalUsers": 594,
+      "avgLatencyMs": 60170
+    },
+    {
+      "model": "Optimized ALS",
+      "label": "优化版 ALS（≥10评+去重+平滑）",
+      "rmse": 0.8761,
+      "precisionAt10": 0.0226,
+      "recallAt10": 0.018,
+      "ndcgAt10": 0.0225,
+      "coverage": 0.1153,
+      "nicheRatio": 0,
+      "evalUsers": 594,
+      "avgLatencyMs": 60170
+    },
+    {
+      "model": "Online Fold-in",
+      "label": "在线 Fold-in 推理（线上默认）",
+      "rmse": 0.8761,
+      "precisionAt10": 0.0226,
+      "recallAt10": 0.018,
+      "ndcgAt10": 0.0225,
+      "coverage": 0.1153,
+      "nicheRatio": 0,
+      "evalUsers": 594,
+      "avgLatencyMs": 0.85
+    }
+  ],
+  "scoreCurve": [
+    {
+      "x": 0,
+      "hardClip": 0.5,
+      "smoothTanh": 0.518
+    },
+    {
+      "x": 0.25,
+      "hardClip": 0.5,
+      "smoothTanh": 0.5474
+    },
+    {
+      "x": 0.5,
+      "hardClip": 0.5,
+      "smoothTanh": 0.6192
+    },
+    {
+      "x": 0.75,
+      "hardClip": 0.75,
+      "smoothTanh": 0.7689
+    },
+    {
+      "x": 1,
+      "hardClip": 1,
+      "smoothTanh": 1
+    },
+    {
+      "x": 1.25,
+      "hardClip": 1.25,
+      "smoothTanh": 1.25
+    },
+    {
+      "x": 1.5,
+      "hardClip": 1.5,
+      "smoothTanh": 1.5
+    },
+    {
+      "x": 1.75,
+      "hardClip": 1.75,
+      "smoothTanh": 1.75
+    },
+    {
+      "x": 2,
+      "hardClip": 2,
+      "smoothTanh": 2
+    },
+    {
+      "x": 2.25,
+      "hardClip": 2.25,
+      "smoothTanh": 2.25
+    },
+    {
+      "x": 2.5,
+      "hardClip": 2.5,
+      "smoothTanh": 2.5
+    },
+    {
+      "x": 2.75,
+      "hardClip": 2.75,
+      "smoothTanh": 2.75
+    },
+    {
+      "x": 3,
+      "hardClip": 3,
+      "smoothTanh": 3
+    },
+    {
+      "x": 3.25,
+      "hardClip": 3.25,
+      "smoothTanh": 3.25
+    },
+    {
+      "x": 3.5,
+      "hardClip": 3.5,
+      "smoothTanh": 3.5
+    },
+    {
+      "x": 3.75,
+      "hardClip": 3.75,
+      "smoothTanh": 3.7477
+    },
+    {
+      "x": 4,
+      "hardClip": 4,
+      "smoothTanh": 3.9823
+    },
+    {
+      "x": 4.25,
+      "hardClip": 4.25,
+      "smoothTanh": 4.1932
+    },
+    {
+      "x": 4.5,
+      "hardClip": 4.5,
+      "smoothTanh": 4.3742
+    },
+    {
+      "x": 4.75,
+      "hardClip": 4.75,
+      "smoothTanh": 4.5234
+    },
+    {
+      "x": 5,
+      "hardClip": 5,
+      "smoothTanh": 4.6424
+    },
+    {
+      "x": 5.25,
+      "hardClip": 5,
+      "smoothTanh": 4.7348
+    },
+    {
+      "x": 5.5,
+      "hardClip": 5,
+      "smoothTanh": 4.8051
+    },
+    {
+      "x": 5.75,
+      "hardClip": 5,
+      "smoothTanh": 4.8577
+    },
+    {
+      "x": 6,
+      "hardClip": 5,
+      "smoothTanh": 4.8967
+    },
+    {
+      "x": 6.25,
+      "hardClip": 5,
+      "smoothTanh": 4.9252
+    },
+    {
+      "x": 6.5,
+      "hardClip": 5,
+      "smoothTanh": 4.946
+    },
+    {
+      "x": 6.75,
+      "hardClip": 5,
+      "smoothTanh": 4.9611
+    },
+    {
+      "x": 7,
+      "hardClip": 5,
+      "smoothTanh": 4.9721
+    }
+  ]
+}
